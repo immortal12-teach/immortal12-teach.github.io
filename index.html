@@ -11,6 +11,12 @@
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
+    <!-- Site notice: visible on every page to show the official published URL -->
+    <div id="site-notice" style="background:#fff8dc;color:#5a3f00;padding:0.5rem 1rem;text-align:center;font-weight:700;border-bottom:1px solid #f0e6cc;">
+      This site is published at <a href="https://immortal12-teach.github.io/" style="color:#4c2fba;text-decoration:underline;">https://immortal12-teach.github.io/</a>
+      <button id="dismiss-notice" aria-label="Dismiss notice" style="margin-left:1rem;background:transparent;border:none;color:#4c2fba;font-weight:700;cursor:pointer;">Dismiss</button>
+    </div>
+
     <header class="hero">
       <nav class="top-nav">
         <a href="#home" class="brand">Recovery Path</a>
@@ -174,6 +180,20 @@
       </p>
     </footer>
 
+    <script>
+      // Dismissible site notice behaviour
+      document.addEventListener('DOMContentLoaded', function () {
+        const btn = document.getElementById('dismiss-notice');
+        const notice = document.getElementById('site-notice');
+        if (btn && notice) {
+          btn.addEventListener('click', function () {
+            notice.style.display = 'none';
+            try { localStorage.setItem('noticeDismissed','1'); } catch (e) {}
+          });
+          try { if (localStorage.getItem('noticeDismissed') === '1') notice.style.display = 'none'; } catch (e) {}
+        }
+      });
+    </script>
     <script src="script.js"></script>
   </body>
 </html>
